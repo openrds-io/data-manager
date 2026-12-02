@@ -1,0 +1,26 @@
+# data-manager as a server, as openrds-api's image installs it: code in /opt/data-manager (read-only to the service),
+# data in /var/lib/data-manager, owned by datamanager.
+#
+# Maintenance runs (-i, --setpassword, -c, -m, -x) open the same SQLite DB and log file, so they must run as the
+# service's user, or the files they create are root's and the service can't write them:
+#   runuser -u datamanager -- /opt/data-manager/venv/bin/python /opt/data-manager/pgmanage/pgmanage-server.py \
+#       -d /var/lib/data-manager --setpassword NAME          (DM_PASSWORD in the environment; runuser keeps it)
+[Unit]
+Description=Data Manager (Audax Data Manager, server mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=datamanager
+Group=datamanager
+UMask=0077
+WorkingDirectory=/opt/data-manager/pgmanage
+ExecStart=/opt/data-manager/venv/bin/python /opt/data-manager/pgmanage/pgmanage-server.py -d /var/lib/data-manager
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ReadWritePaths=/var/lib/data-manager
+
+[Install]
+WantedBy=multi-user.target
