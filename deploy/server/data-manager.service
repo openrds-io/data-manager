@@ -1,0 +1,18 @@
+# data-manager as a server, as openrds-api's image installs it: code in /opt/data-manager, data in /var/lib/data-manager.
+[Unit]
+Description=Data Manager (Audax Data Manager, server mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=datamanager
+Group=datamanager
+WorkingDirectory=/opt/data-manager/pgmanage
+ExecStart=/opt/data-manager/venv/bin/python /opt/data-manager/pgmanage/pgmanage-server.py -d /var/lib/data-manager
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/data-manager
+
+[Install]
+WantedBy=multi-user.target
