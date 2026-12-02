@@ -6,7 +6,7 @@ import sys
 import platform
 import random
 import string
-import importlib
+import importlib.util
 
 #Parameters
 import optparse
@@ -81,6 +81,10 @@ group.add_option("-l", "--listusers", dest="listusers",
 group.add_option("-u", "--createuser", dest="createuser",
                   nargs=2,metavar="username password",
                   help="create user: -u username password")
+group.add_option("-w", "--setpassword", dest="setpassword",
+                  nargs=1,metavar="username",
+                  help="create a super user, or set an existing user's password: -w username; "
+                       "the password comes from the DM_PASSWORD environment variable")
 group.add_option("-s", "--createsuperuser", dest="createsuperuser",
                   nargs=2,metavar="username password",
                   help="create super user: -s username password")
@@ -347,6 +351,20 @@ if options.createuser:
 if options.createsuperuser:
     maintenance_action = True
     create_user(options.createsuperuser[0], options.createsuperuser[1], True)
+
+if options.setpassword:
+    # openrds-api provisions sign-ins this way: the password never appears on a command line
+    maintenance_action = True
+    password = os.environ.get('DM_PASSWORD', '')
+    if not password:
+        print('DM_PASSWORD is empty: set it to the password for {0}.'.format(options.setpassword), file=sys.stderr, flush=True)
+        sys.exit(2)
+    existing = User.objects.filter(username=options.setpassword).first()
+    if existing:
+        existing.set_password(password)
+        existing.save()
+    else:
+        create_user(options.setpassword, password, True)
 
 if options.dropuser:
     maintenance_action = True
