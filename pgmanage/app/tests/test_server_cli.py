@@ -78,3 +78,11 @@ class ServerCLI(TestCase):
     def test_password_not_in_argv(self):
         self.ok("--setpassword", "alice", password="s3cret")
         self.assertFalse(any("s3cret" in a for argv in self.argvs for a in argv))
+
+    def test_fatal_start_errors_exit_nonzero(self):
+        """A run that never reaches the maintenance code must not look like success to openrds-api (or systemd)."""
+        missing = os.path.join(self.home, "does-not-exist")
+        r = subprocess.run([sys.executable, str(SCRIPT), "-d", missing, "--setpassword", "alice"], cwd=PGMANAGE_DIR,
+                           env=dict(os.environ, DM_PASSWORD="pw"), capture_output=True, text=True, timeout=120)
+        self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Home directory does not exist", r.stdout)

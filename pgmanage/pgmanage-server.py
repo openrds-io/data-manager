@@ -115,7 +115,7 @@ else:
 if options.homedir!='':
     if not os.path.exists(options.homedir):
         print("Home directory does not exist. Please specify a directory that exists.",flush=True)
-        sys.exit()
+        sys.exit(1)
     else:
         pgmanage.custom_settings.HOME_DIR = options.homedir
 else:
@@ -164,7 +164,7 @@ else:
 if options.conf!='':
     if not os.path.exists(options.conf):
         print("Config file not found. Please specify a file that exists.",flush=True)
-        sys.exit()
+        sys.exit(1)
     else:
         config_file = options.conf
 else:
@@ -237,7 +237,7 @@ if hasattr(pgmanage_settings,'SSL_CERTIFICATE_FILE'):
 
     if is_ssl and not os.path.exists(ssl_certificate_file):
         print("Certificate file not found. Please specify a file that exists.",flush=True)
-        sys.exit()
+        sys.exit(1)
 else:
     ssl_certificate_file = ''
 
@@ -246,7 +246,7 @@ if hasattr(pgmanage_settings,'SSL_KEY_FILE'):
 
     if is_ssl and not os.path.exists(ssl_key_file):
         print("Key file not found. Please specify a file that exists.",flush=True)
-        sys.exit()
+        sys.exit(1)
 else:
     ssl_key_file = ''
 
@@ -297,7 +297,7 @@ try:
 except Exception as exc:
     print(str(exc),flush=True)
     logger.error(str(exc))
-    sys.exit()
+    sys.exit(1)
 
 
 maintenance_action = False
@@ -454,7 +454,7 @@ if platform.system() != 'Windows':
         fcntl.flock(lockfile_pointer, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except Exception as exc:
         print("Audax Data Manager is already running pointing to directoy '{0}'.".format(pgmanage.custom_settings.HOME_DIR))
-        sys.exit()
+        sys.exit(1)
 
 import html.parser
 import http.cookies
