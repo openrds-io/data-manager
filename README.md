@@ -1,14 +1,13 @@
-# Audax Data Manager
-*(formerly PgManage)*
+# Audax Data Manager for OpenRDS
 
 ![Audax Data Manager Banner](/artwork/readme_banner.png)
 
-**Audax Data Manager** is a free, open-source database client and administration tool
+**Data Manager** is a free, open-source database client and administration tool
 for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, and Oracle - all from one app, so
 you don't need a different tool per database. It's a database manager that does not get
 in your way.
 
-- **One Client, Six Databases:** PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, and
+- **One Client, four Databases:** PostgreSQL, MariaDB, SQL Server, and
   Oracle - no more switching tools per engine.
 - **Free & Open Source (MIT License).** No license fees, source available on GitHub.
 - **Privacy-First:** zero tracking, zero telemetry - we respect our users.
