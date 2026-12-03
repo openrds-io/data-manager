@@ -1,9 +1,9 @@
-# Audax Data Manager for OpenRDS
+# Data Manager for OpenRDS
 
 ![Audax Data Manager Banner](/artwork/readme_banner.png)
 
 **Data Manager** is a free, open-source database client and administration tool
-for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, and Oracle - all from one app, so
+for PostgreSQL, MariaDB, SQL Server, and Oracle - all from one app, so
 you don't need a different tool per database. It's a database manager that does not get
 in your way.
 
@@ -40,9 +40,6 @@ in your way.
 **Background Backup & Restore:** back up or restore your Postgres cluster without blocking your work.  
 **Secure by Design:** credentials encrypted behind a Master Password, plus SSH tunneling and a built-in SSH terminal for direct server access.  
 **Dark or Light:** choose the theme (and UI scale) that suits you.  
-
-# 📦 Install
-Audax Data Manager works on **Linux** **macOS** and **Windows** platforms: https://github.com/commandprompt/audax-data-manager/releases
 
 # 📚 Documentation
 **Full Documentation**: https://audax.readthedocs.io/
