@@ -22,9 +22,7 @@ in your way.
 # ⚡ Supported Databases
 <img src="https://cdn.simpleicons.org/postgresql/000/fff#1" alt="postgresql" width=19 height=19> **PostgreSQL**
 &nbsp;&nbsp;<img src="https://cdn.simpleicons.org/mariadb/000/fff#1" alt="mariadb" width=19 height=19> **MariaDB**
-&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/mysql/000/fff#1" alt="mysql" width=19 height=19> **MySQL**
 &nbsp;&nbsp;<img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/microsoftsqlserver.svg" alt="sql server" width=19 height=19> **SQL Server**
-&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/sqlite/000/fff#1" alt="sqlite" width=19 height=19> **SQLite**
 &nbsp;&nbsp;<img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/oracle.svg" alt="oracle" width=19 height=19> **Oracle**
 
 # ✨ Features
